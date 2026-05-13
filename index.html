@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autorização - Jiu-Jitsu | 3ª Cia do 15º BPM/M</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- jsPDF para geração do PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Signature Pad para assinatura digital -->
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- CABEÇALHO -->
+    <header class="form-header">
+      <div class="header-icon">⚔️</div>
+      <h1>AUTORIZAÇÃO PARA PARTICIPAÇÃO EM AULAS DE JIU-JITSU</h1>
+      <h2>E USO DE IMAGEM</h2>
+      <p class="subtitle">3ª Companhia do 15º BPM/M — Projeto Social</p>
+    </header>
+
+    <form id="authForm" novalidate>
+
+      <!-- ===================== SEÇÃO 1: RESPONSÁVEL ===================== -->
+      <section class="form-section">
+        <h3 class="section-title">
+          <span class="section-number">1</span>
+          Dados do Responsável Legal
+        </h3>
+
+        <!-- Nome do Responsável -->
+        <div class="form-group">
+          <label for="nomeResponsavel">Nome completo do responsável <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nomeResponsavel"
+            name="nomeResponsavel"
+            placeholder="Digite o nome completo"
+            required
+          />
+          <span class="error-msg" id="err-nomeResponsavel"></span>
+        </div>
+
+        <div class="form-row">
+          <!-- RG -->
+          <div class="form-group">
+            <label for="rg">RG <span class="required">*</span></label>
+            <input
+              type="text"
+              id="rg"
+              name="rg"
+              placeholder="00.000.000-0"
+              maxlength="12"
+              required
+            />
+            <span class="error-msg" id="err-rg"></span>
+            <span class="success-msg" id="ok-rg"></span>
+          </div>
+
+          <!-- CPF -->
+          <div class="form-group">
+            <label for="cpf">CPF <span class="required">*</span></label>
+            <input
+              type="text"
+              id="cpf"
+              name="cpf"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              required
+            />
+            <span class="error-msg" id="err-cpf"></span>
+            <span class="success-msg" id="ok-cpf"></span>
+          </div>
+        </div>
+
+        <!-- Endereço -->
+        <div class="form-group">
+          <label for="endereco">Endereço completo <span class="required">*</span></label>
+          <input
+            type="text"
+            id="endereco"
+            name="endereco"
+            placeholder="Rua, número, bairro, cidade — UF"
+            required
+          />
+          <span class="error-msg" id="err-endereco"></span>
+        </div>
+      </section>
+
+      <!-- ===================== SEÇÃO 2: MENOR ===================== -->
+      <section class="form-section">
+        <h3 class="section-title">
+          <span class="section-number">2</span>
+          Dados do Menor
+        </h3>
+
+        <!-- Nome do Menor -->
+        <div class="form-group">
+          <label for="nomeMenor">Nome completo do menor <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nomeMenor"
+            name="nomeMenor"
+            placeholder="Digite o nome completo do menor"
+            required
+          />
+          <span class="error-msg" id="err-nomeMenor"></span>
+        </div>
+
+        <!-- Data de Nascimento -->
+        <div class="form-group half">
+          <label for="dataNasc">Data de nascimento <span class="required">*</span></label>
+          <input
+            type="date"
+            id="dataNasc"
+            name="dataNasc"
+            required
+          />
+          <span class="error-msg" id="err-dataNasc"></span>
+          <span class="age-display" id="ageDisplay"></span>
+        </div>
+      </section>
+
+      <!-- ===================== SEÇÃO 3: DECLARAÇÕES ===================== -->
+      <section class="form-section declaration-section">
+        <h3 class="section-title">
+          <span class="section-number">3</span>
+          Declarações e Autorizações
+        </h3>
+
+        <div class="declaration-box">
+          <p>
+            Na qualidade de responsável legal pelo(a) menor identificado(a) acima,
+            <strong>AUTORIZO</strong> sua participação nas aulas de Jiu-Jitsu realizadas na
+            <strong>3ª Cia do 15º BPM/M</strong>, no âmbito do projeto social promovido por esta unidade.
+          </p>
+
+          <p>
+            Declaro estar ciente de que o <strong>Jiu-Jitsu é um esporte de contato físico</strong>, que,
+            embora ministrado com técnicas adequadas e supervisão,
+            <strong>pode ocasionar lesões leves ou, eventualmente, mais graves</strong>, inerentes à prática esportiva.
+          </p>
+
+          <p>
+            Declaro ainda que o(a) menor encontra-se em condições de saúde adequadas para a prática
+            da atividade, comprometendo-me a informar previamente qualquer restrição médica ou condição relevante.
+          </p>
+
+          <p>
+            <strong>AUTORIZO TAMBÉM</strong>, de forma gratuita e por prazo indeterminado, a captação e
+            utilização de imagem (fotos e vídeos) do(a) menor durante as atividades, para fins institucionais
+            e de divulgação em redes sociais, sites e demais meios de comunicação da Polícia Militar,
+            sem qualquer ônus.
+          </p>
+
+          <p>
+            Em caso de eventualidade/emergência,
+            <strong>AUTORIZO a adoção das medidas necessárias para pronto atendimento</strong>,
+            inclusive encaminhamento a unidade de saúde, caso não seja possível contato imediato.
+          </p>
+        </div>
+
+        <!-- Checkboxes de confirmação -->
+        <div class="checkboxes">
+          <label class="checkbox-label">
+            <input type="checkbox" id="checkSaude" required />
+            <span class="checkmark"></span>
+            Confirmo que o(a) menor está em boas condições de saúde para a prática esportiva.
+          </label>
+          <span class="error-msg" id="err-checkSaude"></span>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="checkImagem" required />
+            <span class="checkmark"></span>
+            Autorizo o uso de imagem (fotos e vídeos) para fins institucionais, conforme descrito acima.
+          </label>
+          <span class="error-msg" id="err-checkImagem"></span>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="checkEmergencia" required />
+            <span class="checkmark"></span>
+            Autorizo medidas de emergência e encaminhamento a unidade de saúde, se necessário.
+          </label>
+          <span class="error-msg" id="err-checkEmergencia"></span>
+        </div>
+      </section>
+
+      <!-- ===================== SEÇÃO 4: CONTATO EMERGÊNCIA ===================== -->
+      <section class="form-section">
+        <h3 class="section-title">
+          <span class="section-number">4</span>
+          Contato para Emergência
+        </h3>
+
+        <div class="form-group">
+          <label for="nomeEmergencia">Nome do responsável para emergência <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nomeEmergencia"
+            name="nomeEmergencia"
+            placeholder="Nome completo"
+            required
+          />
+          <span class="error-msg" id="err-nomeEmergencia"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telPrincipal">Telefone principal <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="telPrincipal"
+              name="telPrincipal"
+              placeholder="(00) 00000-0000"
+              maxlength="15"
+              required
+            />
+            <span class="error-msg" id="err-telPrincipal"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="telSecundario">Telefone secundário</label>
+            <input
+              type="tel"
+              id="telSecundario"
+              name="telSecundario"
+              placeholder="(00) 00000-0000"
+              maxlength="15"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="outroContato">Outro contato de emergência</label>
+          <input
+            type="text"
+            id="outroContato"
+            name="outroContato"
+            placeholder="Nome e telefone de outro contato"
+          />
+        </div>
+      </section>
+
+      <!-- ===================== SEÇÃO 5: LOCAL E DATA ===================== -->
+      <section class="form-section">
+        <h3 class="section-title">
+          <span class="section-number">5</span>
+          Local e Data da Assinatura
+        </h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="localAssinatura">Local <span class="required">*</span></label>
+            <input
+              type="text"
+              id="localAssinatura"
+              name="localAssinatura"
+              placeholder="Cidade — UF"
+              required
+            />
+            <span class="error-msg" id="err-localAssinatura"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="dataAssinatura">Data <span class="required">*</span></label>
+            <input
+              type="date"
+              id="dataAssinatura"
+              name="dataAssinatura"
+              required
+            />
+            <span class="error-msg" id="err-dataAssinatura"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SEÇÃO 6: ASSINATURA ===================== -->
+      <section class="form-section">
+        <h3 class="section-title">
+          <span class="section-number">6</span>
+          Assinatura do Responsável Legal
+        </h3>
+
+        <p class="sign-instruction">
+          Utilize o espaço abaixo para assinar com o mouse, dedo ou caneta (touchscreen):
+        </p>
+
+        <div class="signature-wrapper">
+          <canvas id="signatureCanvas"></canvas>
+          <div class="sig-label">Assinatura do responsável legal</div>
+        </div>
+
+        <span class="error-msg" id="err-signature"></span>
+
+        <div class="sig-actions">
+          <button type="button" id="clearSignature" class="btn-secondary">
+            🗑️ Limpar Assinatura
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================== BOTÃO GERAR PDF ===================== -->
+      <div class="form-actions">
+        <button type="submit" id="btnGerarPDF" class="btn-primary">
+          📄 Gerar PDF da Autorização
+        </button>
+      </div>
+
+    </form>
+
+    <footer class="form-footer">
+      <p>3ª Companhia do 15º Batalhão de Polícia Militar Metropolitano</p>
+      <p>Projeto Social — Jiu-Jitsu</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Imagens ocultas para uso no PDF -->
+  <img id="logoPM"      src="logo_PM.jpeg"      style="display:none" crossorigin="anonymous" />
+  <img id="logoJJ"      src="logo_jiujitsu.jpeg"      style="display:none" crossorigin="anonymous" />
+  <img id="logoCia"     src="logo_cia.jpeg"     style="display:none" crossorigin="anonymous" />
+
+</body>
+</html>
